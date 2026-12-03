@@ -1,7 +1,7 @@
 # 更新日志 / Changelog
 
-本项目基于原版 **BlueTodo 1.3.5**（原作者：andrew，已获授权开源）进行二次增量开发，二次开发与维护：马欣。以下按版本号从新到旧记录各发布版本的变更明细。  
-Built incrementally on top of the original **BlueTodo 1.3.5** (by andrew, open-sourced with author permission); secondary development and maintenance by **马欣**.  
+本项目由马欣开发与维护。以下按版本号从新到旧记录各发布版本的变更明细。  
+Developed and maintained by **马欣**. Release notes are listed below from newest to oldest.  
 
 ---
 
@@ -113,7 +113,7 @@ Built incrementally on top of the original **BlueTodo 1.3.5** (by andrew, open-s
 
 ---
 
-## 基线版本：BlueTodo 1.3.5（原作者：andrew）
+## 基线版本：BlueTodo 1.3.5
 
 - 轻量离线 Windows 桌面悬浮待办（WinForms + WebView2），纯本地 `todos.json` 与 `images/` 存储。
 - 核心能力：桌面置顶、锁定防误触（`Ctrl+Alt+L` 全局热键）、标签筛选、子步骤拆解、图片附件（`Ctrl+V` 粘贴与拖拽排序）、按天/周/月「回顾」、横栏收起模式、四档字号（含视障放大模式）、系统托盘与开机自启。

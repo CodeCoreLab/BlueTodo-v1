@@ -34,14 +34,13 @@
 
 ## 简体中文
 
-### 致谢与授权说明
+### 授权说明
 
-本项目基于原版 **BlueTodo 1.3.5** 进行二次增量开发，已获原作者授权开源。
+本项目以 **MIT License** 开源。
 
-- 原版项目与作者致谢：andrew
-- 二次开发与维护：马欣
+- 作者与维护：马欣
 - 项目仓库：[github.com/CodeCoreLab/BlueTodo-Monitor](https://github.com/CodeCoreLab/BlueTodo-Monitor)
-- 本项目开源协议：[MIT License](LICENSE)
+- 开源协议：[MIT License](LICENSE)
 
 ---
 
@@ -99,12 +98,11 @@
 
 ## English
 
-### Credits & License
+### License
 
-Incremental open-source edition built upon the original **BlueTodo 1.3.5** with permission from the original author.
+This project is open-sourced under the **MIT License**.
 
-- Original author credit: **andrew**
-- Secondary development & maintenance: **马欣**
+- Author & maintainer: **马欣**
 - Repository: [github.com/CodeCoreLab/BlueTodo-Monitor](https://github.com/CodeCoreLab/BlueTodo-Monitor)
 - License: [MIT License](LICENSE)
 
