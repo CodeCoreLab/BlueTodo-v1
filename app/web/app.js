@@ -17,11 +17,11 @@
   ];
   var DEFAULT_SPLIT_RATIO = 0.38;
   var CHANGELOG_URLS = [
-    'https://raw.githubusercontent.com/CodeCoreLab/BlueTodo-Monitor/main/CHANGELOG.md',
-    'https://cdn.jsdelivr.net/gh/CodeCoreLab/BlueTodo-Monitor@main/CHANGELOG.md'
+    'https://raw.githubusercontent.com/CodeCoreLab/BlueTodo-v1/main/CHANGELOG.md',
+    'https://cdn.jsdelivr.net/gh/CodeCoreLab/BlueTodo-v1@main/CHANGELOG.md'
   ];
-  var GITHUB_DOWNLOAD_PREFIX = 'https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/download/';
-  var GITHUB_RELEASES_URL = 'https://github.com/CodeCoreLab/BlueTodo-Monitor/releases';
+  var GITHUB_DOWNLOAD_PREFIX = 'https://github.com/CodeCoreLab/BlueTodo-v1/releases/download/';
+  var GITHUB_RELEASES_URL = 'https://github.com/CodeCoreLab/BlueTodo-v1/releases';
   var COLORS = ['blue', 'teal', 'violet', 'amber', 'rose', 'slate'];
   var WEEK_ZH = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
   var WEEK_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];

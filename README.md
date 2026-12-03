@@ -39,7 +39,7 @@
 本项目以 **MIT License** 开源。
 
 - 作者与维护：马欣
-- 项目仓库：[github.com/CodeCoreLab/BlueTodo-Monitor](https://github.com/CodeCoreLab/BlueTodo-Monitor)
+- 项目仓库：[github.com/CodeCoreLab/BlueTodo-v1](https://github.com/CodeCoreLab/BlueTodo-v1)
 - 开源协议：[MIT License](LICENSE)
 
 ---
@@ -87,16 +87,16 @@
 
 | 版本 | 定位说明 | 核心功能摘要 | Release 详情 | 绿色包直接下载 |
 |---|---|---|---|---|
-| **v1.9.1** | **最新推荐** | **启动失败不再静默消失（统一落盘 + `%TEMP%` 兜底）** + **数据目录不可达自动降级** + **自启动开关修复并读回校验** + **`backup/` 补齐为可独立运行的回滚点** | [查看说明](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/tag/v1.9.1) | [BlueTodo-Monitor-v1.9.1.zip](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/download/v1.9.1/BlueTodo-Monitor-v1.9.1.zip) |
-| **v1.9.0** | 专注模式与圆角版 | **专注模式 + 40%–95% 自定义透明度** + **待办分支进度直览与展开** + **Win10 原生圆角 & `unslop` 视觉精修** | [查看说明](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/tag/v1.9.0) | [BlueTodo-Monitor-v1.9.0.zip](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/download/v1.9.0/BlueTodo-Monitor-v1.9.0.zip) |
-| **v1.8.0** | 皮肤与自由缩放版 | **6 款渐变皮肤（含极夜暗黑）** + **板块独立钉选至横栏（收纳直接打卡）** + **上下分栏拖拽分割条** + **开源 C# 宿主四边四角自由缩放 & DPI V2** | [查看说明](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/tag/v1.8.0) | [BlueTodo-Monitor-v1.8.0.zip](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/download/v1.8.0/BlueTodo-Monitor-v1.8.0.zip) |
-| **v1.7.0** | 经典分栏版 | **双布局重构**（上下分栏默认 + 双页切换可选）+ 监控区 **去套娃极简重构**、统一 `+ 新建 ▾` / `···` 菜单与四档字号对齐（中英双语） | [查看说明](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/tag/v1.7.0) | [BlueTodo-Monitor-v1.7.0.zip](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/download/v1.7.0/BlueTodo-Monitor-v1.7.0.zip) |
-| **v1.6.0** | 经典双语版 | 全界面 **中英双语版本**（系统语言自动检测 + 设置/引导页一键切换 + 双语预设模板与更新摘要） | [查看说明](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/tag/v1.6.0) | [BlueTodo-Monitor-v1.6.0.zip](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/download/v1.6.0/BlueTodo-Monitor-v1.6.0.zip) |
-| **v1.5.1** | 单语更新版 | 在 v1.5.0 基础上新增双通道免限流更新检测 + 软件内一键下载新版压缩包（仅简体中文） | [查看说明](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/tag/v1.5.1) | [BlueTodo-Monitor-v1.5.1.zip](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/download/v1.5.1/BlueTodo-Monitor-v1.5.1.zip) |
-| **v1.5.0** | 完整离线版 | 通用自定义「每日目标」+「天数追踪」（正/倒计时与归档）+ 待办手动/每月自动归档 + 3 步引导 | [查看说明](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/tag/v1.5.0) | [BlueTodo-Monitor-v1.5.0.zip](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/download/v1.5.0/BlueTodo-Monitor-v1.5.0.zip) |
-| **v1.4.0** | 初版精简版 | 专注推特每日输出计数 + 项目开发天数追踪，适合只需要极简界面的用户 | [查看说明](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/tag/v1.4.0) | [BlueTodo-Monitor-v1.4.0.zip](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/download/v1.4.0/BlueTodo-Monitor-v1.4.0.zip) |
+| **v1.9.1** | **最新推荐** | **启动失败不再静默消失（统一落盘 + `%TEMP%` 兜底）** + **数据目录不可达自动降级** + **自启动开关修复并读回校验** + **`backup/` 补齐为可独立运行的回滚点** | [查看说明](https://github.com/CodeCoreLab/BlueTodo-v1/releases/tag/v1.9.1) | [BlueTodo-Monitor-v1.9.1.zip](https://github.com/CodeCoreLab/BlueTodo-v1/releases/download/v1.9.1/BlueTodo-Monitor-v1.9.1.zip) |
+| **v1.9.0** | 专注模式与圆角版 | **专注模式 + 40%–95% 自定义透明度** + **待办分支进度直览与展开** + **Win10 原生圆角 & `unslop` 视觉精修** | [查看说明](https://github.com/CodeCoreLab/BlueTodo-v1/releases/tag/v1.9.0) | [BlueTodo-Monitor-v1.9.0.zip](https://github.com/CodeCoreLab/BlueTodo-v1/releases/download/v1.9.0/BlueTodo-Monitor-v1.9.0.zip) |
+| **v1.8.0** | 皮肤与自由缩放版 | **6 款渐变皮肤（含极夜暗黑）** + **板块独立钉选至横栏（收纳直接打卡）** + **上下分栏拖拽分割条** + **开源 C# 宿主四边四角自由缩放 & DPI V2** | [查看说明](https://github.com/CodeCoreLab/BlueTodo-v1/releases/tag/v1.8.0) | [BlueTodo-Monitor-v1.8.0.zip](https://github.com/CodeCoreLab/BlueTodo-v1/releases/download/v1.8.0/BlueTodo-Monitor-v1.8.0.zip) |
+| **v1.7.0** | 经典分栏版 | **双布局重构**（上下分栏默认 + 双页切换可选）+ 监控区 **去套娃极简重构**、统一 `+ 新建 ▾` / `···` 菜单与四档字号对齐（中英双语） | [查看说明](https://github.com/CodeCoreLab/BlueTodo-v1/releases/tag/v1.7.0) | [BlueTodo-Monitor-v1.7.0.zip](https://github.com/CodeCoreLab/BlueTodo-v1/releases/download/v1.7.0/BlueTodo-Monitor-v1.7.0.zip) |
+| **v1.6.0** | 经典双语版 | 全界面 **中英双语版本**（系统语言自动检测 + 设置/引导页一键切换 + 双语预设模板与更新摘要） | [查看说明](https://github.com/CodeCoreLab/BlueTodo-v1/releases/tag/v1.6.0) | [BlueTodo-Monitor-v1.6.0.zip](https://github.com/CodeCoreLab/BlueTodo-v1/releases/download/v1.6.0/BlueTodo-Monitor-v1.6.0.zip) |
+| **v1.5.1** | 单语更新版 | 在 v1.5.0 基础上新增双通道免限流更新检测 + 软件内一键下载新版压缩包（仅简体中文） | [查看说明](https://github.com/CodeCoreLab/BlueTodo-v1/releases/tag/v1.5.1) | [BlueTodo-Monitor-v1.5.1.zip](https://github.com/CodeCoreLab/BlueTodo-v1/releases/download/v1.5.1/BlueTodo-Monitor-v1.5.1.zip) |
+| **v1.5.0** | 完整离线版 | 通用自定义「每日目标」+「天数追踪」（正/倒计时与归档）+ 待办手动/每月自动归档 + 3 步引导 | [查看说明](https://github.com/CodeCoreLab/BlueTodo-v1/releases/tag/v1.5.0) | [BlueTodo-Monitor-v1.5.0.zip](https://github.com/CodeCoreLab/BlueTodo-v1/releases/download/v1.5.0/BlueTodo-Monitor-v1.5.0.zip) |
+| **v1.4.0** | 初版精简版 | 专注推特每日输出计数 + 项目开发天数追踪，适合只需要极简界面的用户 | [查看说明](https://github.com/CodeCoreLab/BlueTodo-v1/releases/tag/v1.4.0) | [BlueTodo-Monitor-v1.4.0.zip](https://github.com/CodeCoreLab/BlueTodo-v1/releases/download/v1.4.0/BlueTodo-Monitor-v1.4.0.zip) |
 
-- 📦 [查看全部历史版本](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases) · 📝 [完整更新日志 (CHANGELOG.md)](CHANGELOG.md)
+- 📦 [查看全部历史版本](https://github.com/CodeCoreLab/BlueTodo-v1/releases) · 📝 [完整更新日志 (CHANGELOG.md)](CHANGELOG.md)
 - ⚠️ **升级 / 回退提示**：从旧版本升级至 `v1.9.1` 解压覆盖程序目录即可（自动保留并无损迁移本地 `todos.json`）；跨版本回退前请先备份本地 `todos.json`。
 
 ---
@@ -110,7 +110,7 @@
 This project is open-sourced under the **MIT License**.
 
 - Author & maintainer: **马欣**
-- Repository: [github.com/CodeCoreLab/BlueTodo-Monitor](https://github.com/CodeCoreLab/BlueTodo-Monitor)
+- Repository: [github.com/CodeCoreLab/BlueTodo-v1](https://github.com/CodeCoreLab/BlueTodo-v1)
 - License: [MIT License](LICENSE)
 
 ---
@@ -153,16 +153,16 @@ This project is open-sourced under the **MIT License**.
 
 | Release | Notes | Highlights | Release Page | Direct Download |
 |---|---|---|---|---|
-| **v1.9.1** | **Recommended** | **Startup failures now logged instead of dying silently (with `%TEMP%` fallback)**, **automatic fallback for unreachable data directories**, **autostart switches fixed with read-back verification**, **`backup/` completed into a self-contained rollback point** | [Release v1.9.1](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/tag/v1.9.1) | [BlueTodo-Monitor-v1.9.1.zip](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/download/v1.9.1/BlueTodo-Monitor-v1.9.1.zip) |
-| **v1.9.0** | Focus Mode Edition | **Focus Mode + 40%–95% Live Opacity Slider**, **Direct Subtask Branch Expansion**, **Win10 Native Rounded Corners & `unslop` UI Polish** | [Release v1.9.0](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/tag/v1.9.0) | [BlueTodo-Monitor-v1.9.0.zip](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/download/v1.9.0/BlueTodo-Monitor-v1.9.0.zip) |
-| **v1.8.0** | Themes & Resize | **6 Gradient Themes (incl. Midnight Dark)**, **Compact Bar Section Pinning**, **Draggable Split Divider** & **Open-Source C# Host (8-Dir Free Resize + HiDPI V2)** | [Release v1.8.0](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/tag/v1.8.0) | [BlueTodo-Monitor-v1.8.0.zip](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/download/v1.8.0/BlueTodo-Monitor-v1.8.0.zip) |
-| **v1.7.0** | Dual-Layout Edition | **Dual-Layout Refactor** (Split default + Tabbed view), **Flat Monitor Slimming**, unified **+ New ▾** / **···** menus & aligned 4-tier typography | [Release v1.7.0](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/tag/v1.7.0) | [BlueTodo-Monitor-v1.7.0.zip](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/download/v1.7.0/BlueTodo-Monitor-v1.7.0.zip) |
-| **v1.6.0** | Bilingual Edition | Full **Bilingual UI (EN / ZH)** with OS auto-detection, live Settings/Onboarding language switch, bilingual presets & release notes | [Release v1.6.0](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/tag/v1.6.0) | [BlueTodo-Monitor-v1.6.0.zip](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/download/v1.6.0/BlueTodo-Monitor-v1.6.0.zip) |
-| **v1.5.1** | Updater Edition | Added dual-channel GitHub update checker & in-app `.zip` downloader (Simplified Chinese UI) | [Release v1.5.1](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/tag/v1.5.1) | [BlueTodo-Monitor-v1.5.1.zip](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/download/v1.5.1/BlueTodo-Monitor-v1.5.1.zip) |
-| **v1.5.0** | Offline Full | Generic Daily Goals + Day Trackers (Up/Down/Archive) + Manual & Monthly Auto-Archive + 3-Step Guide | [Release v1.5.0](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/tag/v1.5.0) | [BlueTodo-Monitor-v1.5.0.zip](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/download/v1.5.0/BlueTodo-Monitor-v1.5.0.zip) |
-| **v1.4.0** | Minimal Edition | Initial version focused on Twitter daily counters & project day trackers | [Release v1.4.0](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/tag/v1.4.0) | [BlueTodo-Monitor-v1.4.0.zip](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/download/v1.4.0/BlueTodo-Monitor-v1.4.0.zip) |
+| **v1.9.1** | **Recommended** | **Startup failures now logged instead of dying silently (with `%TEMP%` fallback)**, **automatic fallback for unreachable data directories**, **autostart switches fixed with read-back verification**, **`backup/` completed into a self-contained rollback point** | [Release v1.9.1](https://github.com/CodeCoreLab/BlueTodo-v1/releases/tag/v1.9.1) | [BlueTodo-Monitor-v1.9.1.zip](https://github.com/CodeCoreLab/BlueTodo-v1/releases/download/v1.9.1/BlueTodo-Monitor-v1.9.1.zip) |
+| **v1.9.0** | Focus Mode Edition | **Focus Mode + 40%–95% Live Opacity Slider**, **Direct Subtask Branch Expansion**, **Win10 Native Rounded Corners & `unslop` UI Polish** | [Release v1.9.0](https://github.com/CodeCoreLab/BlueTodo-v1/releases/tag/v1.9.0) | [BlueTodo-Monitor-v1.9.0.zip](https://github.com/CodeCoreLab/BlueTodo-v1/releases/download/v1.9.0/BlueTodo-Monitor-v1.9.0.zip) |
+| **v1.8.0** | Themes & Resize | **6 Gradient Themes (incl. Midnight Dark)**, **Compact Bar Section Pinning**, **Draggable Split Divider** & **Open-Source C# Host (8-Dir Free Resize + HiDPI V2)** | [Release v1.8.0](https://github.com/CodeCoreLab/BlueTodo-v1/releases/tag/v1.8.0) | [BlueTodo-Monitor-v1.8.0.zip](https://github.com/CodeCoreLab/BlueTodo-v1/releases/download/v1.8.0/BlueTodo-Monitor-v1.8.0.zip) |
+| **v1.7.0** | Dual-Layout Edition | **Dual-Layout Refactor** (Split default + Tabbed view), **Flat Monitor Slimming**, unified **+ New ▾** / **···** menus & aligned 4-tier typography | [Release v1.7.0](https://github.com/CodeCoreLab/BlueTodo-v1/releases/tag/v1.7.0) | [BlueTodo-Monitor-v1.7.0.zip](https://github.com/CodeCoreLab/BlueTodo-v1/releases/download/v1.7.0/BlueTodo-Monitor-v1.7.0.zip) |
+| **v1.6.0** | Bilingual Edition | Full **Bilingual UI (EN / ZH)** with OS auto-detection, live Settings/Onboarding language switch, bilingual presets & release notes | [Release v1.6.0](https://github.com/CodeCoreLab/BlueTodo-v1/releases/tag/v1.6.0) | [BlueTodo-Monitor-v1.6.0.zip](https://github.com/CodeCoreLab/BlueTodo-v1/releases/download/v1.6.0/BlueTodo-Monitor-v1.6.0.zip) |
+| **v1.5.1** | Updater Edition | Added dual-channel GitHub update checker & in-app `.zip` downloader (Simplified Chinese UI) | [Release v1.5.1](https://github.com/CodeCoreLab/BlueTodo-v1/releases/tag/v1.5.1) | [BlueTodo-Monitor-v1.5.1.zip](https://github.com/CodeCoreLab/BlueTodo-v1/releases/download/v1.5.1/BlueTodo-Monitor-v1.5.1.zip) |
+| **v1.5.0** | Offline Full | Generic Daily Goals + Day Trackers (Up/Down/Archive) + Manual & Monthly Auto-Archive + 3-Step Guide | [Release v1.5.0](https://github.com/CodeCoreLab/BlueTodo-v1/releases/tag/v1.5.0) | [BlueTodo-Monitor-v1.5.0.zip](https://github.com/CodeCoreLab/BlueTodo-v1/releases/download/v1.5.0/BlueTodo-Monitor-v1.5.0.zip) |
+| **v1.4.0** | Minimal Edition | Initial version focused on Twitter daily counters & project day trackers | [Release v1.4.0](https://github.com/CodeCoreLab/BlueTodo-v1/releases/tag/v1.4.0) | [BlueTodo-Monitor-v1.4.0.zip](https://github.com/CodeCoreLab/BlueTodo-v1/releases/download/v1.4.0/BlueTodo-Monitor-v1.4.0.zip) |
 
-- 📦 [All Releases](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases) · 📝 [Full Changelog (CHANGELOG.md)](CHANGELOG.md)
+- 📦 [All Releases](https://github.com/CodeCoreLab/BlueTodo-v1/releases) · 📝 [Full Changelog (CHANGELOG.md)](CHANGELOG.md)
 - ⚠️ **Upgrade Tip**: Extract the new archive over your existing folder—your local `todos.json` and `images/` will be preserved and migrated losslessly. Always back up `todos.json` before downgrading.
 
 ---
