@@ -17,11 +17,30 @@ if (-not (Test-Path $wvCore) -or -not (Test-Path $wvForms)) {
     throw "WebView2 DLLs missing in $appDir"
 }
 
-# Back up original BlueTodo.exe once before overwriting
+# Back up original BlueTodo.exe once before overwriting.
+# A bare exe in backup/ cannot start on its own: it needs the WebView2 managed DLLs
+# (else FileNotFoundException: Microsoft.Web.WebView2.WinForms) and the web/ assets
+# that WidgetForm loads from exeDir\web. A half-built backup is worse than none --
+# it looks like a rollback point but dies on launch -- so copy the full runtime set.
+# Both steps are idempotent so a backup taken before this fix heals in place.
 if (-not (Test-Path $origBackup) -and (Test-Path $outExe)) {
     New-Item -ItemType Directory -Force -Path $backupDir | Out-Null
     Copy-Item -Path $outExe -Destination $origBackup -Force
     Write-Host "Backed up original BlueTodo.exe -> $origBackup"
+}
+
+if (Test-Path $origBackup) {
+    $bDll = Join-Path $backupDir 'WebView2Loader.dll'
+    if (-not (Test-Path $bDll)) {
+        Copy-Item -Path (Join-Path $appDir 'Microsoft.Web.WebView2.*.dll') -Destination $backupDir -Force
+        Copy-Item -Path (Join-Path $appDir 'WebView2Loader.dll') -Destination $backupDir -Force
+        Write-Host "Copied WebView2 runtime DLLs into $backupDir"
+    }
+    $bWeb = Join-Path $backupDir 'web'
+    if (-not (Test-Path (Join-Path $bWeb 'index.html'))) {
+        Copy-Item -Path (Join-Path $appDir 'web') -Destination $bWeb -Recurse -Force
+        Write-Host "Copied web assets into $bWeb (backup is now runnable as-is)"
+    }
 }
 
 $sources = @(

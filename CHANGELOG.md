@@ -8,6 +8,8 @@ Developed and maintained by **马欣**. Release notes are listed below from newe
 ## [v1.9.0] - 2026-12-03
 
 ### 中文
+- **修复：数据目录不可达时启动崩溃**。`ResolveDataDir()` 在 `WidgetForm` 构造函数中调用 `EnsureDirectory()`，后者直接 `Directory.CreateDirectory` 且无异常保护。当 `BLUETODO_DATA_DIR` 指向不存在的盘符、超长路径或含非法字符时，抛 `UnauthorizedAccessException` 使构造函数失败，程序以 `0xE0434352` 崩溃退出。现 `EnsureDirectory()` 返回创建结果，`ResolveDataDir()` 据此降级到默认目录，四类非法路径均可正常启动。
+- **构建：备份补齐完整运行环境**。`build.ps1` 原先只备份 exe，`backup/` 缺少 WebView2 托管 DLL 与 `web/` 资源，导致备份无法独立运行（启动即 `FileNotFoundException` 或空白窗口），形同虚设。现备份为完整可运行快照（exe + 3 DLL + `web/`，约 1.2 MB），补齐步骤幂等，历史备份可原地自愈。
 - **修复：命令行自启动开关失效**。`BlueTodo.exe --enable-autostart` / `--disable-autostart` 此前完全不生效（`Main` 无参数签名，参数被丢弃）。现改为 `Main(string[] args)` 解析开关，由 `StorageHelper.SetAutoStart` 写入 `HKCU\...\Run`，并**读回校验**实际状态；成功退出码 `0`，失败 `1`，便于脚本判断。开关类命令先于单实例互斥体处理，执行完立即退出，不会再被已运行实例吞掉。
 - **修复：托盘自启动开关失败时静默**。原实现仅判断"写入未抛异常"即更新勾选状态，实际未生效时用户无感知。现在写入后读回比对，不一致则恢复真实勾选状态并弹出托盘提示。
 - **新增：自启动启动记录**。自启动项写入时追加 `--autostart` 开关，程序据此在 `data\error.log` 记录一条 `startup:` 行，便于确认自启动是否真的生效；日志超过 256 KB 自动轮转为 `error.log.old`。
@@ -18,6 +20,8 @@ Developed and maintained by **马欣**. Release notes are listed below from newe
 - **Win10 圆角边框与 `unslop` 视觉精修**：C# 桌面宿主在 Windows 10 自动应用 `CreateRoundRectRgn` 平滑 16px 圆角（响应缩放即时重算），前端全面精修卡片层阶、间距、等宽数字（`tabular-nums`）与极夜暗黑模式对比度细节。
 
 ### English
+- **Fixed: Launch crash when the data directory is unreachable**. `ResolveDataDir()` runs inside the `WidgetForm` constructor and called `EnsureDirectory()`, which invoked `Directory.CreateDirectory` with no exception guard. Pointing `BLUETODO_DATA_DIR` at a missing drive, an over-long path, or a path with illegal characters threw `UnauthorizedAccessException`, killing the constructor and exiting with `0xE0434352`. `EnsureDirectory()` now reports success and `ResolveDataDir()` falls back to the default directory; all four bad-path classes start normally.
+- **Build: Backup now contains the full runnable environment**. `build.ps1` used to back up only the exe, so `backup/` had neither the WebView2 managed DLLs nor the `web/` assets and could not start on its own (`FileNotFoundException`, or a blank window) — a rollback point that never worked. The backup is now a complete runnable snapshot (exe + 3 DLLs + `web/`, ~1.2 MB), and the top-up step is idempotent so older backups heal in place.
 - **Fixed: Command-line autostart switches had no effect**. `--enable-autostart` / `--disable-autostart` were silently dropped because `Main` had no parameter signature. Now `Main(string[] args)` parses them, writes `HKCU\...\Run` via `StorageHelper.SetAutoStart`, and **reads back** to verify. Exit code `0` on success, `1` on failure. Switch handling runs before the single-instance mutex so it always takes effect.
 - **Fixed: Silent failure on the tray autostart toggle**. Previously the checkbox updated on "no exception", even when nothing was actually written. Now the state is read back and, on mismatch, restored to the real value with a tray notification.
 - **Added: Autostart launch marker**. The Run entry now carries `--autostart`, so the app writes a `startup:` line to `data\error.log`, making it verifiable whether autostart actually fired. The log rotates to `error.log.old` past 256 KB.

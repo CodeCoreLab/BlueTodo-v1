@@ -48,10 +48,13 @@ namespace BlueTodo
             if (!string.IsNullOrEmpty(envDir))
             {
                 string trimmedEnv = envDir.Trim();
-                if (trimmedEnv.Length > 0)
+                // 环境变量指定的目录可能不可达（不存在的盘符 / 无写权限），
+                // 此时必须降级到默认目录，而不是让 CreateDirectory 抛出
+                // UnauthorizedAccessException 把构造函数整个打掉。
+                if (trimmedEnv.Length > 0 &&
+                    EnsureDirectory(trimmedEnv) &&
+                    EnsureDirectory(Path.Combine(trimmedEnv, "images")))
                 {
-                    EnsureDirectory(trimmedEnv);
-                    EnsureDirectory(Path.Combine(trimmedEnv, "images"));
                     return trimmedEnv;
                 }
             }
@@ -61,9 +64,9 @@ namespace BlueTodo
                 if (File.Exists(DataDirPointerFile))
                 {
                     string saved = File.ReadAllText(DataDirPointerFile, Utf8NoBom).Trim();
-                    if (saved.Length > 0 && Directory.Exists(saved))
+                    if (saved.Length > 0 && Directory.Exists(saved) &&
+                        EnsureDirectory(Path.Combine(saved, "images")))
                     {
-                        EnsureDirectory(Path.Combine(saved, "images"));
                         return saved;
                     }
                 }
@@ -86,11 +89,22 @@ namespace BlueTodo
             File.WriteAllText(DataDirPointerFile, newDir.Trim(), Utf8NoBom);
         }
 
-        public static void EnsureDirectory(string path)
+        /// <summary>
+        /// 确保目录存在。返回 false 表示无法创建（盘符不存在、权限不足等），
+        /// 调用方据此降级而不是让异常冒泡到构造函数。
+        /// </summary>
+        public static bool EnsureDirectory(string path)
         {
-            if (!string.IsNullOrEmpty(path) && !Directory.Exists(path))
+            if (string.IsNullOrEmpty(path)) return false;
+            try
             {
+                if (Directory.Exists(path)) return true;
                 Directory.CreateDirectory(path);
+                return Directory.Exists(path);
+            }
+            catch
+            {
+                return false;
             }
         }
 
