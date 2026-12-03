@@ -41,3 +41,6 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# Local test harness (kept outside VCS)
+.test/
