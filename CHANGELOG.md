@@ -113,7 +113,7 @@ Developed and maintained by **马欣**. Release notes are listed below from newe
 
 ---
 
-## 基线版本：BlueTodo 1.3.5
+## 基线版本
 
 - 轻量离线 Windows 桌面悬浮待办（WinForms + WebView2），纯本地 `todos.json` 与 `images/` 存储。
 - 核心能力：桌面置顶、锁定防误触（`Ctrl+Alt+L` 全局热键）、标签筛选、子步骤拆解、图片附件（`Ctrl+V` 粘贴与拖拽排序）、按天/周/月「回顾」、横栏收起模式、四档字号（含视障放大模式）、系统托盘与开机自启。

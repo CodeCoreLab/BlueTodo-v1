@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $appDir = Join-Path $root 'app'
 $backupDir = Join-Path $root 'backup'
-$origBackup = Join-Path $backupDir 'BlueTodo-1.3.5-orig.exe'
+$origBackup = Join-Path $backupDir 'BlueTodo-orig.exe'
 $outExe = Join-Path $appDir 'BlueTodo.exe'
 
 $csc = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
