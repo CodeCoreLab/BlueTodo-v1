@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Imaging;
+using System.Globalization;
 using System.IO;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -20,6 +21,9 @@ namespace BlueTodo
 
     internal static class StorageHelper
     {
+        /// <summary>自启动项追加的启动开关，用于区分"开机拉起"与用户手动启动。</summary>
+        public const string AutoStartLaunchArgument = "--autostart";
+
         private static readonly UTF8Encoding Utf8NoBom = new UTF8Encoding(false);
         private static readonly Regex SafeFileRegex = new Regex("^[A-Za-z0-9._-]{1,120}$", RegexOptions.Compiled);
 
@@ -334,6 +338,42 @@ namespace BlueTodo
             return sb.ToString();
         }
 
+        private const long MaxLogBytes = 256 * 1024;
+
+        /// <summary>
+        /// 追加一行启动/自启动诊断日志到 data\error.log。超过 256 KB 时轮转一份 .old，
+        /// 避免长期运行把日志写爆。任何异常都吞掉——日志失败不能影响主流程。
+        /// </summary>
+        public static void AppendLog(string dataDir, string message)
+        {
+            if (string.IsNullOrEmpty(dataDir) || message == null) return;
+            try
+            {
+                EnsureDirectory(dataDir);
+                string path = Path.Combine(dataDir, "error.log");
+                try
+                {
+                    FileInfo fi = new FileInfo(path);
+                    if (fi.Exists && fi.Length > MaxLogBytes)
+                    {
+                        string old = path + ".old";
+                        if (File.Exists(old)) File.Delete(old);
+                        File.Move(path, old);
+                    }
+                }
+                catch
+                {
+                }
+
+                string line = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)
+                    + " " + message + Environment.NewLine;
+                File.AppendAllText(path, line, Utf8NoBom);
+            }
+            catch
+            {
+            }
+        }
+
         public static bool IsAutoStartEnabled()
         {
             try
@@ -351,6 +391,10 @@ namespace BlueTodo
             }
         }
 
+        /// <summary>
+        /// 写入/删除 HKCU Run 项。启用时追加 --autostart 开关，便于程序区分
+        /// "开机拉起" 与 "用户手动启动"，在 error.log 留下可核查的启动记录。
+        /// </summary>
         public static bool SetAutoStart(bool enabled, string exePath)
         {
             try
@@ -360,7 +404,7 @@ namespace BlueTodo
                     if (key == null) return false;
                     if (enabled)
                     {
-                        key.SetValue("BlueTodo", "\"" + exePath + "\"");
+                        key.SetValue("BlueTodo", "\"" + exePath + "\" " + AutoStartLaunchArgument);
                     }
                     else
                     {

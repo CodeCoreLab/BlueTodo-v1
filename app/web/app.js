@@ -6514,6 +6514,9 @@
   function isSafeReleaseZipUrl(url) {
     return typeof url === 'string' &&
       url.indexOf(GITHUB_DOWNLOAD_PREFIX) === 0 &&
+      !/\/\.\.?\//.test(url) &&          // 拦截 .. 与 . 路径段，防穿越
+      // 前缀自身以 / 结尾，故从 length-1 起查 //，拦协议相对跳转（//evil.com/x.zip）
+      url.indexOf('//', GITHUB_DOWNLOAD_PREFIX.length - 1) < 0 &&
       /\.zip$/i.test(url);
   }
 

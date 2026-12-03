@@ -262,10 +262,35 @@ namespace BlueTodo
             this.trayAutoStartItem.Click += delegate
             {
                 bool next = !this.trayAutoStartItem.Checked;
-                if (StorageHelper.SetAutoStart(next, Application.ExecutablePath))
+                bool ok = StorageHelper.SetAutoStart(next, Application.ExecutablePath);
+                // 写注册表成功不代表已生效，读回校验后以运行态为准更新勾选状态
+                if (ok)
+                {
+                    ok = StorageHelper.IsAutoStartEnabled() == next;
+                }
+
+                if (ok)
                 {
                     this.trayAutoStartItem.Checked = next;
                 }
+                else
+                {
+                    // 失败不静默：勾选状态保持原样，并明确告知用户
+                    this.trayAutoStartItem.Checked = StorageHelper.IsAutoStartEnabled();
+                    if (this.trayIcon != null)
+                    {
+                        this.trayIcon.ShowBalloonTip(
+                            5000,
+                            "BlueTodo",
+                            "开机自动启动设置失败，请检查注册表写入权限。",
+                            ToolTipIcon.Warning);
+                    }
+                }
+
+                StorageHelper.AppendLog(
+                    this.dataDir,
+                    "autostart: tray toggle=" + (next ? "enable" : "disable") +
+                    " result=" + (ok ? "ok" : "failed"));
             };
             menu.Items.Add(this.trayAutoStartItem);
 

@@ -8,11 +8,21 @@ Developed and maintained by **马欣**. Release notes are listed below from newe
 ## [v1.9.0] - 2026-12-03
 
 ### 中文
+- **修复：命令行自启动开关失效**。`BlueTodo.exe --enable-autostart` / `--disable-autostart` 此前完全不生效（`Main` 无参数签名，参数被丢弃）。现改为 `Main(string[] args)` 解析开关，由 `StorageHelper.SetAutoStart` 写入 `HKCU\...\Run`，并**读回校验**实际状态；成功退出码 `0`，失败 `1`，便于脚本判断。开关类命令先于单实例互斥体处理，执行完立即退出，不会再被已运行实例吞掉。
+- **修复：托盘自启动开关失败时静默**。原实现仅判断"写入未抛异常"即更新勾选状态，实际未生效时用户无感知。现在写入后读回比对，不一致则恢复真实勾选状态并弹出托盘提示。
+- **新增：自启动启动记录**。自启动项写入时追加 `--autostart` 开关，程序据此在 `data\error.log` 记录一条 `startup:` 行，便于确认自启动是否真的生效；日志超过 256 KB 自动轮转为 `error.log.old`。
+- **加固：更新包 URL 校验**。`isSafeReleaseZipUrl` 补充拦截 `..` / `.` 路径段与 `//` 协议相对跳转，此前 `https://github.com/.../releases/download/../x.zip` 会被判为合法。
+- **文档：使用说明去除未兑现声明**。「支持启动文件夹快捷方式兜底」在代码中并无实现，已删除该行；`data\error.log` 的启动记录现为真实功能。
 - **专注模式与自定义窗口透明度（Focus Mode）**：支持按当前筛选标签一键进入极简专注模式，顶部可切换透明浮窗（默认 78%）并点击百分比弹出滑块实时调节 `40%–95%` 透明度或一键恢复 `100%` 不透明（按 `Esc` / 退出自动恢复）；配合 C# 宿主 `opacity:<float>` 指令实时生效。
 - **待办分支直接展开与进度徽章**：有子步骤的任务在锁定/解锁态均直接展示 `已完成/总数` 进度徽章（如 `1/2 ▾`），全部完成后徽章转为青绿色完成态；点击徽章即可直接展开或收起子步骤列表，完整兼容历史文本与对象子步骤结构。
 - **Win10 圆角边框与 `unslop` 视觉精修**：C# 桌面宿主在 Windows 10 自动应用 `CreateRoundRectRgn` 平滑 16px 圆角（响应缩放即时重算），前端全面精修卡片层阶、间距、等宽数字（`tabular-nums`）与极夜暗黑模式对比度细节。
 
 ### English
+- **Fixed: Command-line autostart switches had no effect**. `--enable-autostart` / `--disable-autostart` were silently dropped because `Main` had no parameter signature. Now `Main(string[] args)` parses them, writes `HKCU\...\Run` via `StorageHelper.SetAutoStart`, and **reads back** to verify. Exit code `0` on success, `1` on failure. Switch handling runs before the single-instance mutex so it always takes effect.
+- **Fixed: Silent failure on the tray autostart toggle**. Previously the checkbox updated on "no exception", even when nothing was actually written. Now the state is read back and, on mismatch, restored to the real value with a tray notification.
+- **Added: Autostart launch marker**. The Run entry now carries `--autostart`, so the app writes a `startup:` line to `data\error.log`, making it verifiable whether autostart actually fired. The log rotates to `error.log.old` past 256 KB.
+- **Hardened: Update ZIP URL validation**. `isSafeReleaseZipUrl` now rejects `..` / `.` path segments and `//` protocol-relative jumps; previously `.../releases/download/../x.zip` passed.
+- **Docs: Removed an unimplemented claim**. The "startup-folder shortcut fallback" mentioned in the usage notes has no code behind it and was deleted.
 - **Focus Mode & Custom Window Opacity Slider**: Launch Focus Mode from the active tag filter bar to keep one workflow centered, toggle window translucency (default `78%`), and drag the inline `40%–95%` live slider (`#focusOpacityRange`) or click `100%` to restore instantly (`Esc`/exit auto-restores), powered by native C# `opacity:<float>` support.
 - **Direct Subtask Branch Expansion & Progress Badges**: Tasks with subtasks display an interactive `done/total` branch pill (`1/2 ▾`, turning teal at 100%) in both locked and unlocked views—click to expand and check off branches directly while preserving backward compatibility with legacy string subtasks.
 - **Windows 10 Native Rounded Corners & `unslop` UI Polish**: Rebuilt `BlueTodo.exe` with automatic `CreateRoundRectRgn` 16px rounded corners on Windows 10 (updated dynamically on resize) alongside refined typography spacing, `tabular-nums` alignment, and Midnight dark mode contrast polish.
