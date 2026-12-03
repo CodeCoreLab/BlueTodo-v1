@@ -71,3 +71,13 @@
 - WebView2 Runtime 下载：https://developer.microsoft.com/microsoft-edge/webview2/
 - 单独拷出 BlueTodo.exe 到别处无法运行（缺配套 DLL 与 web 资源），
   请解压完整压缩包后运行
+
+【开发与调试环境变量】（普通使用无需设置）
+- BLUETODO_DEV=1：开启 WebView2 开发者工具（F12 / 右键检查）
+- BLUETODO_DEVTOOLS_PORT=9222：另开 CDP 调试端口，可用 Chrome DevTools 远程连接
+  仅接受 1024-65535，非法值或不设置则完全不开启端口
+- BLUETODO_NO_DIALOG=1：抑制所有错误弹窗，只写日志（供自动化测试使用）
+- BLUETODO_DATA_DIR=<路径>：指定数据目录
+- ⚠️ 调试端口虽只监听 127.0.0.1，但任何本机进程连上即可执行任意 JS、
+  读取页面数据。仅在需要调试时设置，用完请关闭程序或取消该变量。
+

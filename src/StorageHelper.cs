@@ -6,6 +6,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Windows.Forms;
 using Microsoft.Win32;
 
 namespace BlueTodo
@@ -353,6 +354,31 @@ namespace BlueTodo
         }
 
         private const long MaxLogBytes = 256 * 1024;
+
+        /// <summary>
+        /// 是否抑制模态弹窗。自动化测试（含故障注入用例）会故意制造启动失败，
+        /// 此时弹窗没有人去点，既会阻塞测试进程、又会把对话框弹到用户桌面上。
+        /// 由 BLUETODO_NO_DIALOG=1 关闭；日志照常写入，不损失诊断信息。
+        /// </summary>
+        public static bool IsDialogSuppressed()
+        {
+            string v = null;
+            try { v = Environment.GetEnvironmentVariable("BLUETODO_NO_DIALOG"); }
+            catch { return false; }
+            if (string.IsNullOrEmpty(v)) return false;
+            v = v.Trim();
+            return string.Equals(v, "1", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(v, "true", StringComparison.OrdinalIgnoreCase);
+        }
+
+        /// <summary>
+        /// 统一的错误提示出口。抑制模式下静默返回，否则弹模态框。
+        /// </summary>
+        public static void ShowError(string message, string caption)
+        {
+            if (IsDialogSuppressed()) return;
+            MessageBox.Show(message, caption, MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
 
         /// <summary>
         /// 把异常压成一行——error.log 是行式日志，写入带换行的 ex.ToString()

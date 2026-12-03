@@ -81,13 +81,11 @@ namespace BlueTodo
                     // 却查不到任何痕迹的原因。此路径必须在退出前留证据。
                     StorageHelper.AppendFatalLog(
                         StorageHelper.DescribeException("startup crashed", ex));
-                    MessageBox.Show(
+                    StorageHelper.ShowError(
                         "BlueTodo 启动失败。\n\n"
                             + ex.Message
                             + "\n\n诊断信息已写入 data\\error.log（若数据目录不可用则写入 %TEMP%\\BlueTodo\\crash.log）。",
-                        "BlueTodo",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Error);
+                        "BlueTodo");
                     return 1;
                 }
                 finally

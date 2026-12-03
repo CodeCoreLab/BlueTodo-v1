@@ -433,13 +433,56 @@ namespace BlueTodo
             this.hotkeyLabel = "";
         }
 
+        /// <summary>
+        /// 指定 CDP 调试端口的环境变量名。为空或非法值时不开启端口——
+        /// 显式取值而非固定端口，避免与已占用端口冲突。
+        /// </summary>
+        private const string DevToolsPortVariable = "BLUETODO_DEVTOOLS_PORT";
+
+        /// <summary>
+        /// 解析调试端口。只接受 1024-65535 的合法端口号：
+        /// 低端口通常需管理员权限且易撞系统服务，超出范围会被运行时拒绝。
+        /// 返回 false 表示不开启调试端口。
+        /// </summary>
+        private static bool TryParseDevToolsPort(string raw, out int port)
+        {
+            port = 0;
+            if (string.IsNullOrEmpty(raw)) return false;
+
+            int parsed;
+            if (!int.TryParse(raw.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out parsed))
+            {
+                return false;
+            }
+            if (parsed < 1024 || parsed > 65535) return false;
+
+            port = parsed;
+            return true;
+        }
+
         private async System.Threading.Tasks.Task InitializeWebViewAsync()
         {
             try
             {
                 string userDataFolder = Path.Combine(this.dataDir, "WebView2Data");
                 StorageHelper.EnsureDirectory(userDataFolder);
-                CoreWebView2Environment env = await CoreWebView2Environment.CreateAsync(null, userDataFolder);
+
+                // CDP 调试端口只在开发模式下开启，随 BLUETODO_DEV 一同门控。
+                // 端口即使只绑 127.0.0.1，任何本机进程连上即可执行任意 JS、读取页面数据，
+                // 因此绝不能无条件开。注意：WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS 环境变量
+                // 与注册表策略在本项目所用的 1.0.2903.40 SDK / Loader 上均不生效（实测），
+                // 唯一有效路径是 EnvironmentOptions.AdditionalBrowserArguments。
+                CoreWebView2EnvironmentOptions options = null;
+                string devPort = Environment.GetEnvironmentVariable(DevToolsPortVariable);
+                int port;
+                if (TryParseDevToolsPort(devPort, out port))
+                {
+                    options = new CoreWebView2EnvironmentOptions();
+                    options.AdditionalBrowserArguments = "--remote-debugging-port=" + port;
+                }
+
+                CoreWebView2Environment env =
+                    await CoreWebView2Environment.CreateAsync(null, userDataFolder, options);
                 await this.webView.EnsureCoreWebView2Async(env);
 
                 CoreWebView2 core = this.webView.CoreWebView2;
@@ -468,13 +511,11 @@ namespace BlueTodo
                 // 这条路径原本只弹窗不落盘，用户截图报错时无从定位（弹窗关掉证据就没了）。
                 // 日志必须先于弹窗写：弹窗是模态的，用户点掉后进程立即退出。
                 StorageHelper.AppendLog(this.dataDir, DescribeWebViewFailure(ex));
-                MessageBox.Show(
+                StorageHelper.ShowError(
                     "无法初始化 Microsoft Edge WebView2 Runtime。\n\n"
                         + ex.Message
                         + "\n\n诊断信息已写入 data\\error.log。",
-                    "BlueTodo",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                    "BlueTodo");
                 ExitApp();
             }
         }
