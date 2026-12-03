@@ -1,0 +1,378 @@
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.IO;
+using System.Text;
+using System.Text.RegularExpressions;
+using Microsoft.Win32;
+
+namespace BlueTodo
+{
+    internal sealed class WindowIni
+    {
+        public int? X;
+        public int? Y;
+        public int? Width;
+        public int? Height;
+        public bool TopMost = true;
+    }
+
+    internal static class StorageHelper
+    {
+        private static readonly UTF8Encoding Utf8NoBom = new UTF8Encoding(false);
+        private static readonly Regex SafeFileRegex = new Regex("^[A-Za-z0-9._-]{1,120}$", RegexOptions.Compiled);
+
+        public static string DefaultBaseDir
+        {
+            get
+            {
+                return Path.Combine(
+                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                    "BlueTodo");
+            }
+        }
+
+        public static string DataDirPointerFile
+        {
+            get { return Path.Combine(DefaultBaseDir, "data_dir.txt"); }
+        }
+
+        public static string ResolveDataDir()
+        {
+            string envDir = Environment.GetEnvironmentVariable("BLUETODO_DATA_DIR");
+            if (!string.IsNullOrEmpty(envDir))
+            {
+                string trimmedEnv = envDir.Trim();
+                if (trimmedEnv.Length > 0)
+                {
+                    EnsureDirectory(trimmedEnv);
+                    EnsureDirectory(Path.Combine(trimmedEnv, "images"));
+                    return trimmedEnv;
+                }
+            }
+
+            try
+            {
+                if (File.Exists(DataDirPointerFile))
+                {
+                    string saved = File.ReadAllText(DataDirPointerFile, Utf8NoBom).Trim();
+                    if (saved.Length > 0 && Directory.Exists(saved))
+                    {
+                        EnsureDirectory(Path.Combine(saved, "images"));
+                        return saved;
+                    }
+                }
+            }
+            catch
+            {
+            }
+
+            string fallback = DefaultBaseDir;
+            EnsureDirectory(fallback);
+            EnsureDirectory(Path.Combine(fallback, "images"));
+            return fallback;
+        }
+
+        public static void SavePendingDataDir(string newDir)
+        {
+            EnsureDirectory(DefaultBaseDir);
+            EnsureDirectory(newDir);
+            EnsureDirectory(Path.Combine(newDir, "images"));
+            File.WriteAllText(DataDirPointerFile, newDir.Trim(), Utf8NoBom);
+        }
+
+        public static void EnsureDirectory(string path)
+        {
+            if (!string.IsNullOrEmpty(path) && !Directory.Exists(path))
+            {
+                Directory.CreateDirectory(path);
+            }
+        }
+
+        public static string ReadTodosJson(string dataDir)
+        {
+            string path = Path.Combine(dataDir, "todos.json");
+            if (!File.Exists(path)) return null;
+            try
+            {
+                string raw = File.ReadAllText(path, Utf8NoBom);
+                if (string.IsNullOrWhiteSpace(raw)) return null;
+                return raw.Trim();
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        public static void WriteTodosJsonAtomic(string dataDir, string json)
+        {
+            EnsureDirectory(dataDir);
+            string target = Path.Combine(dataDir, "todos.json");
+            string tmp = target + ".tmp";
+            File.WriteAllText(tmp, json, Utf8NoBom);
+            try
+            {
+                if (File.Exists(target))
+                {
+                    File.Replace(tmp, target, null, true);
+                }
+                else
+                {
+                    File.Move(tmp, target);
+                }
+            }
+            catch
+            {
+                File.Copy(tmp, target, true);
+                try { File.Delete(tmp); } catch { }
+            }
+        }
+
+        public static WindowIni ReadWindowIni(string dataDir)
+        {
+            WindowIni ini = new WindowIni();
+            string path = Path.Combine(dataDir, "window.ini");
+            if (!File.Exists(path)) return ini;
+            try
+            {
+                string[] lines = File.ReadAllLines(path, Utf8NoBom);
+                for (int i = 0; i < lines.Length; i++)
+                {
+                    string line = lines[i].Trim();
+                    if (line.Length == 0 || line.StartsWith("#") || line.StartsWith(";")) continue;
+                    int eq = line.IndexOf('=');
+                    if (eq <= 0) continue;
+                    string key = line.Substring(0, eq).Trim().ToLowerInvariant();
+                    string val = line.Substring(eq + 1).Trim();
+                    int num;
+                    if (key == "x" && int.TryParse(val, out num)) ini.X = num;
+                    else if (key == "y" && int.TryParse(val, out num)) ini.Y = num;
+                    else if ((key == "w" || key == "width") && int.TryParse(val, out num)) ini.Width = num;
+                    else if ((key == "h" || key == "height") && int.TryParse(val, out num)) ini.Height = num;
+                    else if (key == "topmost") ini.TopMost = (val != "0" && val.ToLowerInvariant() != "false");
+                }
+            }
+            catch
+            {
+            }
+            return ini;
+        }
+
+        public static void WriteWindowIni(string dataDir, WindowIni ini)
+        {
+            try
+            {
+                EnsureDirectory(dataDir);
+                StringBuilder sb = new StringBuilder();
+                if (ini.X.HasValue) sb.AppendLine("x=" + ini.X.Value);
+                if (ini.Y.HasValue) sb.AppendLine("y=" + ini.Y.Value);
+                if (ini.Width.HasValue) sb.AppendLine("w=" + ini.Width.Value);
+                if (ini.Height.HasValue) sb.AppendLine("h=" + ini.Height.Value);
+                sb.AppendLine("topmost=" + (ini.TopMost ? "1" : "0"));
+                string path = Path.Combine(dataDir, "window.ini");
+                File.WriteAllText(path, sb.ToString(), Utf8NoBom);
+            }
+            catch
+            {
+            }
+        }
+
+        public static bool IsSafeImageFileName(string file)
+        {
+            if (string.IsNullOrEmpty(file)) return false;
+            if (file.IndexOf("..", StringComparison.Ordinal) >= 0) return false;
+            return SafeFileRegex.IsMatch(file);
+        }
+
+        public static string SaveCopiedImage(string dataDir, string sourcePath, out string error)
+        {
+            error = null;
+            try
+            {
+                string imagesDir = Path.Combine(dataDir, "images");
+                EnsureDirectory(imagesDir);
+                string ext = Path.GetExtension(sourcePath);
+                if (string.IsNullOrEmpty(ext)) ext = ".png";
+                ext = ext.ToLowerInvariant();
+                if (ext != ".png" && ext != ".jpg" && ext != ".jpeg" && ext != ".gif" && ext != ".webp" && ext != ".bmp")
+                {
+                    ext = ".png";
+                }
+
+                string id = "img" + DateTime.UtcNow.Ticks.ToString("x");
+                string fileName = id + ext;
+                string destPath = Path.Combine(imagesDir, fileName);
+                File.Copy(sourcePath, destPath, true);
+
+                int w = 0;
+                int h = 0;
+                try
+                {
+                    using (Image img = Image.FromFile(destPath))
+                    {
+                        w = img.Width;
+                        h = img.Height;
+                    }
+                }
+                catch
+                {
+                }
+
+                string origName = Path.GetFileName(sourcePath);
+                return BuildImageJson(id, fileName, origName, w, h);
+            }
+            catch (Exception ex)
+            {
+                error = ex.Message;
+                return null;
+            }
+        }
+
+        public static string SaveClipboardImage(string dataDir, Image clipImg, out string error)
+        {
+            error = null;
+            try
+            {
+                string imagesDir = Path.Combine(dataDir, "images");
+                EnsureDirectory(imagesDir);
+                string id = "img" + DateTime.UtcNow.Ticks.ToString("x");
+                string fileName = id + ".png";
+                string destPath = Path.Combine(imagesDir, fileName);
+                clipImg.Save(destPath, ImageFormat.Png);
+                return BuildImageJson(id, fileName, "clipboard.png", clipImg.Width, clipImg.Height);
+            }
+            catch (Exception ex)
+            {
+                error = ex.Message;
+                return null;
+            }
+        }
+
+        public static void DeleteImage(string dataDir, string fileName)
+        {
+            if (!IsSafeImageFileName(fileName)) return;
+            try
+            {
+                string full = Path.Combine(Path.Combine(dataDir, "images"), fileName);
+                if (File.Exists(full)) File.Delete(full);
+            }
+            catch
+            {
+            }
+        }
+
+        public static int PruneUnusedImages(string dataDir, string usedCsv)
+        {
+            int removed = 0;
+            try
+            {
+                string imagesDir = Path.Combine(dataDir, "images");
+                if (!Directory.Exists(imagesDir)) return 0;
+                HashSet<string> used = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                if (!string.IsNullOrEmpty(usedCsv))
+                {
+                    string[] parts = usedCsv.Split(',');
+                    for (int i = 0; i < parts.Length; i++)
+                    {
+                        string p = parts[i].Trim();
+                        if (p.Length > 0) used.Add(p);
+                    }
+                }
+                string[] files = Directory.GetFiles(imagesDir);
+                for (int j = 0; j < files.Length; j++)
+                {
+                    string name = Path.GetFileName(files[j]);
+                    if (!used.Contains(name))
+                    {
+                        try
+                        {
+                            File.Delete(files[j]);
+                            removed++;
+                        }
+                        catch
+                        {
+                        }
+                    }
+                }
+            }
+            catch
+            {
+            }
+            return removed;
+        }
+
+        public static string BuildImageJson(string id, string file, string name, int w, int h)
+        {
+            return "{" +
+                "\"id\":" + JsonEscape(id) + "," +
+                "\"file\":" + JsonEscape(file) + "," +
+                "\"name\":" + JsonEscape(name) + "," +
+                "\"w\":" + w + "," +
+                "\"h\":" + h +
+                "}";
+        }
+
+        public static string JsonEscape(string s)
+        {
+            if (s == null) return "\"\"";
+            StringBuilder sb = new StringBuilder(s.Length + 8);
+            sb.Append('"');
+            for (int i = 0; i < s.Length; i++)
+            {
+                char ch = s[i];
+                if (ch == '\\') sb.Append("\\\\");
+                else if (ch == '"') sb.Append("\\\"");
+                else if (ch == '\r') sb.Append("\\r");
+                else if (ch == '\n') sb.Append("\\n");
+                else if (ch == '\t') sb.Append("\\t");
+                else if (ch < 32) sb.AppendFormat("\\u{0:x4}", (int)ch);
+                else sb.Append(ch);
+            }
+            sb.Append('"');
+            return sb.ToString();
+        }
+
+        public static bool IsAutoStartEnabled()
+        {
+            try
+            {
+                using (RegistryKey key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run", false))
+                {
+                    if (key == null) return false;
+                    object val = key.GetValue("BlueTodo");
+                    return val != null && !string.IsNullOrEmpty(val.ToString());
+                }
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        public static bool SetAutoStart(bool enabled, string exePath)
+        {
+            try
+            {
+                using (RegistryKey key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run", true))
+                {
+                    if (key == null) return false;
+                    if (enabled)
+                    {
+                        key.SetValue("BlueTodo", "\"" + exePath + "\"");
+                    }
+                    else
+                    {
+                        if (key.GetValue("BlueTodo") != null) key.DeleteValue("BlueTodo", false);
+                    }
+                    return true;
+                }
+            }
+            catch
+            {
+                return false;
+            }
+        }
+    }
+}

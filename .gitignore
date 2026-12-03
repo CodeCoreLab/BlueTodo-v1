@@ -1,0 +1,43 @@
+# Personal runtime data & attachments (never commit)
+todos.json
+**/todos.json
+images/
+**/images/
+data/
+**/data/
+
+# Internal review reports, local governance docs & temporary scripts
+PROJECT_BRIEF.md
+tasks/
+docs/dev/
+app/README.md
+RESULT.md
+**/RESULT.md
+社区发帖/
+verify_monitors.js
+**/verify_monitors.js
+_capture_preview*.js
+_capture_preview*.mjs
+capture_preview*.js
+capture_preview*.mjs
+
+# Logs & build/release artifacts
+*.log
+dist/
+*.zip
+backup/
+
+# Dependencies & caches
+node_modules/
+.cache/
+*.tmp
+*.temp
+*.swp
+*.swo
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
