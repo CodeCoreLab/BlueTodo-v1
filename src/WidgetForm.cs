@@ -465,13 +465,50 @@ namespace BlueTodo
             }
             catch (Exception ex)
             {
+                // 这条路径原本只弹窗不落盘，用户截图报错时无从定位（弹窗关掉证据就没了）。
+                // 日志必须先于弹窗写：弹窗是模态的，用户点掉后进程立即退出。
+                StorageHelper.AppendLog(this.dataDir, DescribeWebViewFailure(ex));
                 MessageBox.Show(
-                    "无法初始化 Microsoft Edge WebView2 Runtime。\n\n" + ex.Message,
+                    "无法初始化 Microsoft Edge WebView2 Runtime。\n\n"
+                        + ex.Message
+                        + "\n\n诊断信息已写入 data\\error.log。",
                     "BlueTodo",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
                 ExitApp();
             }
+        }
+
+        /// <summary>
+        /// 把异常压成单行——error.log 是行式日志，写入带换行的 ex.ToString()
+        /// 会让一条故障散成十几行，后续 grep 全废。
+        /// </summary>
+        private static string DescribeWebViewFailure(Exception ex)
+        {
+            if (ex == null) return "webview2 init failed: <null exception>";
+
+            StringBuilder sb = new StringBuilder();
+            sb.Append("webview2 init failed: ");
+            sb.Append(ex.GetType().Name);
+            sb.Append(": ");
+            sb.Append(ex.Message);
+
+            // HRESULT 是排查 WebView2 的关键（0x80070003 = 路径找不到，0x80070005 = 拒绝访问），
+            // 但 .NET Framework 的 Exception.HResult 需显式格式化才可读。
+            try { sb.Append(" (hresult=0x").Append(ex.HResult.ToString("X8")).Append(")"); }
+            catch { }
+
+            // 内层异常常承载真实原因（外层多为包装异常），递归展开最多三层防死循环
+            Exception inner = ex.InnerException;
+            int depth = 0;
+            while (inner != null && depth < 3)
+            {
+                sb.Append(" <- ").Append(inner.GetType().Name).Append(": ").Append(inner.Message);
+                inner = inner.InnerException;
+                depth++;
+            }
+
+            return sb.ToString().Replace("\r", " ").Replace("\n", " ");
         }
 
         private void OnNewWindowRequested(object sender, CoreWebView2NewWindowRequestedEventArgs e)

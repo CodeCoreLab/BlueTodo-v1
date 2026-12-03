@@ -355,15 +355,78 @@ namespace BlueTodo
         private const long MaxLogBytes = 256 * 1024;
 
         /// <summary>
-        /// 追加一行启动/自启动诊断日志到 data\error.log。超过 256 KB 时轮转一份 .old，
-        /// 避免长期运行把日志写爆。任何异常都吞掉——日志失败不能影响主流程。
+        /// 把异常压成一行——error.log 是行式日志，写入带换行的 ex.ToString()
+        /// 会让一条故障散成十几行，后续 grep 全废。Program 与 WidgetForm 共用。
         /// </summary>
-        public static void AppendLog(string dataDir, string message)
+        public static string DescribeException(string tag, Exception ex)
         {
-            if (string.IsNullOrEmpty(dataDir) || message == null) return;
+            if (ex == null) return tag + ": <null exception>";
+
+            StringBuilder sb = new StringBuilder();
+            sb.Append(tag).Append(": ");
+            sb.Append(ex.GetType().Name).Append(": ").Append(ex.Message);
+
+            // HRESULT 是排查 WebView2 的关键（0x80070003 = 路径找不到，0x80070005 = 拒绝访问），
+            // 但 .NET Framework 的 Exception.HResult 需显式格式化才可读。
+            try { sb.Append(" (hresult=0x").Append(ex.HResult.ToString("X8")).Append(")"); }
+            catch { }
+
+            // 内层异常常承载真实原因（外层多为包装异常），递归展开最多三层防死循环
+            Exception inner = ex.InnerException;
+            int depth = 0;
+            while (inner != null && depth < 3)
+            {
+                sb.Append(" <- ").Append(inner.GetType().Name).Append(": ").Append(inner.Message);
+                inner = inner.InnerException;
+                depth++;
+            }
+
+            return sb.ToString().Replace("\r", " ").Replace("\n", " ");
+        }
+
+        /// <summary>
+        /// 兜底日志：常态写 data\error.log；若数据目录本身不可用（正是崩溃成因之一），
+        /// 退到 %TEMP% 写一份 crash-*.log，保证「启动即死」这类故障也留下证据。
+        /// </summary>
+        public static bool AppendFatalLog(string message)
+        {
+            if (message == null) return false;
+
+            string dir = null;
+            try { dir = ResolveDataDir(); }
+            catch { }
+
+            if (AppendLog(dir, message)) return true;
+
+            // 数据目录不可用时上面静默失败，此处退到临时目录补一份，保证有证据可查
             try
             {
-                EnsureDirectory(dataDir);
+                string tmpDir = Path.Combine(Path.GetTempPath(), "BlueTodo");
+                if (!EnsureDirectory(tmpDir)) return false;
+                File.AppendAllText(
+                    Path.Combine(tmpDir, "crash.log"),
+                    DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)
+                        + " " + message + Environment.NewLine,
+                    Utf8NoBom);
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// 追加一行启动/自启动诊断日志到 data\error.log。超过 256 KB 时轮转一份 .old，
+        /// 避免长期运行把日志写爆。任何异常都吞掉——日志失败不能影响主流程。
+        /// 返回 false 表示没写进去（目录不可达），调用方据此决定是否换位置重试。
+        /// </summary>
+        public static bool AppendLog(string dataDir, string message)
+        {
+            if (string.IsNullOrEmpty(dataDir) || message == null) return false;
+            try
+            {
+                if (!EnsureDirectory(dataDir)) return false;
                 string path = Path.Combine(dataDir, "error.log");
                 try
                 {
@@ -382,9 +445,11 @@ namespace BlueTodo
                 string line = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)
                     + " " + message + Environment.NewLine;
                 File.AppendAllText(path, line, Utf8NoBom);
+                return true;
             }
             catch
             {
+                return false;
             }
         }
 

@@ -60,9 +60,35 @@ namespace BlueTodo
 
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
+
+                // 后台 UI 线程抛出的异常默认直接吞掉进程，日志里同样查不到，
+                // 与启动失败属同一类观测盲点，此处一并收口。
+                Application.ThreadException += delegate(object s, ThreadExceptionEventArgs e)
+                {
+                    StorageHelper.AppendFatalLog(
+                        StorageHelper.DescribeException("ui thread exception", e.Exception));
+                };
+
                 try
                 {
                     Application.Run(new WidgetForm(showEvent));
+                }
+                catch (Exception ex)
+                {
+                    // 此处捕获的是「启动即死」类故障：WidgetForm 构造期间类型加载失败
+                    // （缺 Microsoft.Web.WebView2.*.dll / 托管与原生加载器不匹配）。
+                    // 这类异常原本无人接住，进程静默退出、零日志——正是用户截图报错
+                    // 却查不到任何痕迹的原因。此路径必须在退出前留证据。
+                    StorageHelper.AppendFatalLog(
+                        StorageHelper.DescribeException("startup crashed", ex));
+                    MessageBox.Show(
+                        "BlueTodo 启动失败。\n\n"
+                            + ex.Message
+                            + "\n\n诊断信息已写入 data\\error.log（若数据目录不可用则写入 %TEMP%\\BlueTodo\\crash.log）。",
+                        "BlueTodo",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                    return 1;
                 }
                 finally
                 {

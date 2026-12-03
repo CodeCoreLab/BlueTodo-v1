@@ -60,3 +60,14 @@
 【说明】
 需要 Windows 10/11 与 Microsoft Edge WebView2 Runtime。
 程序不联网，无账号。更多说明见 README.md。
+
+【启动失败怎么排查】
+- 诊断日志：data\error.log（若数据目录不可用，退到 %TEMP%\BlueTodo\crash.log）
+- 记录内容：启动崩溃、UI 线程异常、WebView2 初始化失败、开机自启动开关结果
+- 常见报错「无法初始化 Microsoft Edge WebView2 Runtime」= 运行库缺失或文件不全：
+  确认 BlueTodo.exe 同目录存在 Microsoft.Web.WebView2.Core.dll、
+  Microsoft.Web.WebView2.WinForms.dll、WebView2Loader.dll 与 web 文件夹，
+  并已安装 Microsoft Edge WebView2 Runtime
+- WebView2 Runtime 下载：https://developer.microsoft.com/microsoft-edge/webview2/
+- 单独拷出 BlueTodo.exe 到别处无法运行（缺配套 DLL 与 web 资源），
+  请解压完整压缩包后运行
