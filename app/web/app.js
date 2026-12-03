@@ -3,7 +3,7 @@
 
   var HOST = (window.chrome && window.chrome.webview) ? window.chrome.webview : null;
   var STORAGE_KEY = 'bluetodo.state.v1';
-  var APP_VERSION = '1.9.0';
+  var APP_VERSION = '1.9.1';
   var DEFAULT_FOCUS_OPACITY = 0.78;
   var COMPACT_PINS = ['', 'todo', 'goals', 'trackers'];
   var THEME_MODES = ['sky', 'mint', 'sunset', 'lavender', 'sakura', 'midnight'];

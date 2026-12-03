@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/demo.gif" alt="BlueTodo Monitor v1.9.0 Live Demo" width="760" />
+  <img src="docs/demo.gif" alt="BlueTodo Monitor v1.9.1 Live Demo" width="760" />
 </p>
 
 <details>
@@ -44,8 +44,14 @@
 
 ---
 
-### 核心功能亮点（v1.9.0）
+### 核心功能亮点（v1.9.1）
 
+- **启动失败不再静默消失（v1.9.1 新增）**：
+  - 缺 DLL、类型加载失败、数据目录不可达等启动期异常，原先会让进程无声退出、零日志；现在统一写入 `data\error.log`（`startup crashed:` / `ui thread exception:`），数据目录本身不可用时退到 `%TEMP%\BlueTodo\crash.log`，保证「启动即死」也留证。
+- **数据目录不可达自动降级（v1.9.1 新增）**：
+  - `BLUETODO_DATA_DIR` 指向不存在的盘符、超长路径或含非法字符时不再崩溃（原报 `0xE0434352`），自动回落到默认数据目录正常启动。
+- **自启动开关修复 + 备份可直接运行（v1.9.1 新增）**：
+  - `BlueTodo.exe --enable-autostart` / `--disable-autostart` 原先被丢弃、完全不生效，现解析并**读回校验**实际注册表状态，成功退出码 `0`、失败 `1`；`backup/` 备份补齐 WebView2 DLL 与 `web/` 资源，成为真正可独立启动的回滚点。
 - **专注模式 + 自定义透明度滑块（v1.9.0 新增）**：
   - 点击筛选栏右侧「专注」进入极简专注视图，只聚焦当前选中标签的待办与目标，避免杂项干扰（支持在「设置」或按 `Esc` 快捷退出）。
   - 点击专注栏「透明化」即可开启半透浮窗（默认 **78%**）；开启后再次点击百分比按钮（如 `78%`）可弹出实时滑块在 **`40% – 95%`** 之间拖动调光，或一键 **恢复不透明（100%）**；退出专注模式时自动恢复不透明并记住你的偏好透明度。
@@ -72,7 +78,7 @@
 
 ### 快速开始（Releases 下载运行）
 
-1. 在下方版本表格中下载对应绿色压缩包（推荐最新版 `BlueTodo-Monitor-v1.9.0.zip`）；
+1. 在下方版本表格中下载对应绿色压缩包（推荐最新版 `BlueTodo-Monitor-v1.9.1.zip`）；
 2. 解压到任意固定目录；
 3. 双击运行 `BlueTodo.exe`（需 Windows 10/11 及系统自带 Microsoft Edge WebView2 Runtime）；
 4. 首次打开会弹出 **3 步新手教程**（右上角可直接切换中文 / English）；平时保持锁定即可勾选、打卡与拖动窗口边缘自由缩放，点击右上角 **解锁编辑** 或按 `Ctrl+Alt+L` 即可自由编辑，在 **设置** 中可随时切换 6 款皮肤与「上下分栏 / 双页切换」。
@@ -81,7 +87,8 @@
 
 | 版本 | 定位说明 | 核心功能摘要 | Release 详情 | 绿色包直接下载 |
 |---|---|---|---|---|
-| **v1.9.0** | **最新推荐** | **专注模式 + 40%–95% 自定义透明度** + **待办分支进度直览与展开** + **Win10 原生圆角 & `unslop` 视觉精修** | [查看说明](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/tag/v1.9.0) | [BlueTodo-Monitor-v1.9.0.zip](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/download/v1.9.0/BlueTodo-Monitor-v1.9.0.zip) |
+| **v1.9.1** | **最新推荐** | **启动失败不再静默消失（统一落盘 + `%TEMP%` 兜底）** + **数据目录不可达自动降级** + **自启动开关修复并读回校验** + **`backup/` 补齐为可独立运行的回滚点** | [查看说明](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/tag/v1.9.1) | [BlueTodo-Monitor-v1.9.1.zip](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/download/v1.9.1/BlueTodo-Monitor-v1.9.1.zip) |
+| **v1.9.0** | 专注模式与圆角版 | **专注模式 + 40%–95% 自定义透明度** + **待办分支进度直览与展开** + **Win10 原生圆角 & `unslop` 视觉精修** | [查看说明](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/tag/v1.9.0) | [BlueTodo-Monitor-v1.9.0.zip](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/download/v1.9.0/BlueTodo-Monitor-v1.9.0.zip) |
 | **v1.8.0** | 皮肤与自由缩放版 | **6 款渐变皮肤（含极夜暗黑）** + **板块独立钉选至横栏（收纳直接打卡）** + **上下分栏拖拽分割条** + **开源 C# 宿主四边四角自由缩放 & DPI V2** | [查看说明](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/tag/v1.8.0) | [BlueTodo-Monitor-v1.8.0.zip](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/download/v1.8.0/BlueTodo-Monitor-v1.8.0.zip) |
 | **v1.7.0** | 经典分栏版 | **双布局重构**（上下分栏默认 + 双页切换可选）+ 监控区 **去套娃极简重构**、统一 `+ 新建 ▾` / `···` 菜单与四档字号对齐（中英双语） | [查看说明](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/tag/v1.7.0) | [BlueTodo-Monitor-v1.7.0.zip](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/download/v1.7.0/BlueTodo-Monitor-v1.7.0.zip) |
 | **v1.6.0** | 经典双语版 | 全界面 **中英双语版本**（系统语言自动检测 + 设置/引导页一键切换 + 双语预设模板与更新摘要） | [查看说明](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/tag/v1.6.0) | [BlueTodo-Monitor-v1.6.0.zip](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/download/v1.6.0/BlueTodo-Monitor-v1.6.0.zip) |
@@ -90,7 +97,7 @@
 | **v1.4.0** | 初版精简版 | 专注推特每日输出计数 + 项目开发天数追踪，适合只需要极简界面的用户 | [查看说明](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/tag/v1.4.0) | [BlueTodo-Monitor-v1.4.0.zip](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/download/v1.4.0/BlueTodo-Monitor-v1.4.0.zip) |
 
 - 📦 [查看全部历史版本](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases) · 📝 [完整更新日志 (CHANGELOG.md)](CHANGELOG.md)
-- ⚠️ **升级 / 回退提示**：从旧版本升级至 `v1.9.0` 解压覆盖程序目录即可（自动保留并无损迁移本地 `todos.json`）；跨版本回退前请先备份本地 `todos.json`。
+- ⚠️ **升级 / 回退提示**：从旧版本升级至 `v1.9.1` 解压覆盖程序目录即可（自动保留并无损迁移本地 `todos.json`）；跨版本回退前请先备份本地 `todos.json`。
 
 ---
 
@@ -108,8 +115,14 @@ This project is open-sourced under the **MIT License**.
 
 ---
 
-### Key Features (v1.9.0)
+### Key Features (v1.9.1)
 
+- **Startup Failures No Longer Vanish Silently (New in v1.9.1)**:
+  - Missing DLLs, type-load failures, and unreachable data directories used to kill the process with zero logging. They now land in `data\error.log` (`startup crashed:` / `ui thread exception:`); when the data directory itself is unusable the line goes to `%TEMP%\BlueTodo\crash.log`, so even "dies on launch" leaves evidence.
+- **Automatic Fallback for Unreachable Data Directories (New in v1.9.1)**:
+  - Pointing `BLUETODO_DATA_DIR` at a missing drive, an over-long path, or a path with illegal characters no longer crashes the app (previously `0xE0434352`) — it falls back to the default data directory and starts normally.
+- **Autostart Switches Fixed + Runnable Backup (New in v1.9.1)**:
+  - `BlueTodo.exe --enable-autostart` / `--disable-autostart` were silently dropped and had no effect; they are now parsed with a **read-back** verification of the actual registry state, exiting `0` on success and `1` on failure. `backup/` now carries the WebView2 DLLs and `web/` assets, making it a rollback point that really starts.
 - **Focus Mode & Custom Live Opacity Slider (New in v1.9.0)**:
   - Click **Focus** next to the tag filters to lock onto a single workflow without distractions (`Esc` or top button exits cleanly).
   - Toggle window translucency directly from the focus bar (defaults to **78%**), then tap the percentage pill (e.g., `78%`) for a smooth inline **`40% – 95%`** opacity slider or one-click **Opaque (100%)** restore. Exiting Focus Mode automatically restores 100% opacity while remembering your slider preference.
@@ -133,14 +146,15 @@ This project is open-sourced under the **MIT License**.
 
 ### Quick Start & Downloads
 
-1. Download the latest portable archive from the table below (`BlueTodo-Monitor-v1.9.0.zip` recommended).
+1. Download the latest portable archive from the table below (`BlueTodo-Monitor-v1.9.1.zip` recommended).
 2. Extract it into any permanent folder.
 3. Run `BlueTodo.exe` (Windows 10/11 + Microsoft Edge WebView2 Runtime).
 4. On first launch, use the **3-step Quick Tutorial** (`中文 / EN` toggle in the top-right corner). Keep **Locked** to check tasks, tap counters, and freely resize any window edge/corner; click **Unlock** / press `Ctrl+Alt+L` to edit, and switch themes, Focus Mode, or Split/Tabbed layouts anytime in **Settings**.
 
 | Release | Notes | Highlights | Release Page | Direct Download |
 |---|---|---|---|---|
-| **v1.9.0** | **Recommended** | **Focus Mode + 40%–95% Live Opacity Slider**, **Direct Subtask Branch Expansion**, **Win10 Native Rounded Corners & `unslop` UI Polish** | [Release v1.9.0](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/tag/v1.9.0) | [BlueTodo-Monitor-v1.9.0.zip](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/download/v1.9.0/BlueTodo-Monitor-v1.9.0.zip) |
+| **v1.9.1** | **Recommended** | **Startup failures now logged instead of dying silently (with `%TEMP%` fallback)**, **automatic fallback for unreachable data directories**, **autostart switches fixed with read-back verification**, **`backup/` completed into a self-contained rollback point** | [Release v1.9.1](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/tag/v1.9.1) | [BlueTodo-Monitor-v1.9.1.zip](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/download/v1.9.1/BlueTodo-Monitor-v1.9.1.zip) |
+| **v1.9.0** | Focus Mode Edition | **Focus Mode + 40%–95% Live Opacity Slider**, **Direct Subtask Branch Expansion**, **Win10 Native Rounded Corners & `unslop` UI Polish** | [Release v1.9.0](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/tag/v1.9.0) | [BlueTodo-Monitor-v1.9.0.zip](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/download/v1.9.0/BlueTodo-Monitor-v1.9.0.zip) |
 | **v1.8.0** | Themes & Resize | **6 Gradient Themes (incl. Midnight Dark)**, **Compact Bar Section Pinning**, **Draggable Split Divider** & **Open-Source C# Host (8-Dir Free Resize + HiDPI V2)** | [Release v1.8.0](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/tag/v1.8.0) | [BlueTodo-Monitor-v1.8.0.zip](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/download/v1.8.0/BlueTodo-Monitor-v1.8.0.zip) |
 | **v1.7.0** | Dual-Layout Edition | **Dual-Layout Refactor** (Split default + Tabbed view), **Flat Monitor Slimming**, unified **+ New ▾** / **···** menus & aligned 4-tier typography | [Release v1.7.0](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/tag/v1.7.0) | [BlueTodo-Monitor-v1.7.0.zip](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/download/v1.7.0/BlueTodo-Monitor-v1.7.0.zip) |
 | **v1.6.0** | Bilingual Edition | Full **Bilingual UI (EN / ZH)** with OS auto-detection, live Settings/Onboarding language switch, bilingual presets & release notes | [Release v1.6.0](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/tag/v1.6.0) | [BlueTodo-Monitor-v1.6.0.zip](https://github.com/CodeCoreLab/BlueTodo-Monitor/releases/download/v1.6.0/BlueTodo-Monitor-v1.6.0.zip) |

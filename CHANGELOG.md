@@ -5,7 +5,7 @@ Developed and maintained by **马欣**. Release notes are listed below from newe
 
 ---
 
-## [v1.9.0] - 2026-12-03
+## [v1.9.1] - 2026-12-03
 
 ### 中文
 - **新增：CDP 调试端口（开发用，环境变量门控）**。设置 `BLUETODO_DEVTOOLS_PORT=9222` 后通过 `CoreWebView2EnvironmentOptions.AdditionalBrowserArguments` 开启 WebView2 调试端口，可接入 Chrome DevTools 远程调试；只接受 `1024–65535`，非法值或不设置则完全不开启，生产默认关闭。实测确认 `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS` 环境变量与注册表策略在本项目所用的 WebView2 SDK `1.0.2903.40` / Loader 上均不生效，唯一有效路径是 API 传参。
@@ -19,9 +19,6 @@ Developed and maintained by **马欣**. Release notes are listed below from newe
 - **新增：自启动启动记录**。自启动项写入时追加 `--autostart` 开关，程序据此在 `data\error.log` 记录一条 `startup:` 行，便于确认自启动是否真的生效；日志超过 256 KB 自动轮转为 `error.log.old`。
 - **加固：更新包 URL 校验**。`isSafeReleaseZipUrl` 补充拦截 `..` / `.` 路径段与 `//` 协议相对跳转，此前 `https://github.com/.../releases/download/../x.zip` 会被判为合法。
 - **文档：使用说明去除未兑现声明**。「支持启动文件夹快捷方式兜底」在代码中并无实现，已删除该行；`data\error.log` 的启动记录现为真实功能。
-- **专注模式与自定义窗口透明度（Focus Mode）**：支持按当前筛选标签一键进入极简专注模式，顶部可切换透明浮窗（默认 78%）并点击百分比弹出滑块实时调节 `40%–95%` 透明度或一键恢复 `100%` 不透明（按 `Esc` / 退出自动恢复）；配合 C# 宿主 `opacity:<float>` 指令实时生效。
-- **待办分支直接展开与进度徽章**：有子步骤的任务在锁定/解锁态均直接展示 `已完成/总数` 进度徽章（如 `1/2 ▾`），全部完成后徽章转为青绿色完成态；点击徽章即可直接展开或收起子步骤列表，完整兼容历史文本与对象子步骤结构。
-- **Win10 圆角边框与 `unslop` 视觉精修**：C# 桌面宿主在 Windows 10 自动应用 `CreateRoundRectRgn` 平滑 16px 圆角（响应缩放即时重算），前端全面精修卡片层阶、间距、等宽数字（`tabular-nums`）与极夜暗黑模式对比度细节。
 
 ### English
 - **Added: CDP debug port (development only, env-gated)**. Setting `BLUETODO_DEVTOOLS_PORT=9222` passes `--remote-debugging-port` through `CoreWebView2EnvironmentOptions.AdditionalBrowserArguments`, enabling remote debugging from Chrome DevTools. Only `1024–65535` is accepted; an invalid value or none at all leaves the port entirely closed, so production defaults to off. Verified that neither the `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS` environment variable nor the registry policy works on the WebView2 SDK `1.0.2903.40` / Loader this project uses — the API option is the only effective path.
@@ -35,6 +32,17 @@ Developed and maintained by **马欣**. Release notes are listed below from newe
 - **Added: Autostart launch marker**. The Run entry now carries `--autostart`, so the app writes a `startup:` line to `data\error.log`, making it verifiable whether autostart actually fired. The log rotates to `error.log.old` past 256 KB.
 - **Hardened: Update ZIP URL validation**. `isSafeReleaseZipUrl` now rejects `..` / `.` path segments and `//` protocol-relative jumps; previously `.../releases/download/../x.zip` passed.
 - **Docs: Removed an unimplemented claim**. The "startup-folder shortcut fallback" mentioned in the usage notes has no code behind it and was deleted.
+
+---
+
+## [v1.9.0] - 2026-12-03
+
+### 中文
+- **专注模式与自定义窗口透明度（Focus Mode）**：支持按当前筛选标签一键进入极简专注模式，顶部可切换透明浮窗（默认 78%）并点击百分比弹出滑块实时调节 `40%–95%` 透明度或一键恢复 `100%` 不透明（按 `Esc` / 退出自动恢复）；配合 C# 宿主 `opacity:<float>` 指令实时生效。
+- **待办分支直接展开与进度徽章**：有子步骤的任务在锁定/解锁态均直接展示 `已完成/总数` 进度徽章（如 `1/2 ▾`），全部完成后徽章转为青绿色完成态；点击徽章即可直接展开或收起子步骤列表，完整兼容历史文本与对象子步骤结构。
+- **Win10 圆角边框与 `unslop` 视觉精修**：C# 桌面宿主在 Windows 10 自动应用 `CreateRoundRectRgn` 平滑 16px 圆角（响应缩放即时重算），前端全面精修卡片层阶、间距、等宽数字（`tabular-nums`）与极夜暗黑模式对比度细节。
+
+### English
 - **Focus Mode & Custom Window Opacity Slider**: Launch Focus Mode from the active tag filter bar to keep one workflow centered, toggle window translucency (default `78%`), and drag the inline `40%–95%` live slider (`#focusOpacityRange`) or click `100%` to restore instantly (`Esc`/exit auto-restores), powered by native C# `opacity:<float>` support.
 - **Direct Subtask Branch Expansion & Progress Badges**: Tasks with subtasks display an interactive `done/total` branch pill (`1/2 ▾`, turning teal at 100%) in both locked and unlocked views—click to expand and check off branches directly while preserving backward compatibility with legacy string subtasks.
 - **Windows 10 Native Rounded Corners & `unslop` UI Polish**: Rebuilt `BlueTodo.exe` with automatic `CreateRoundRectRgn` 16px rounded corners on Windows 10 (updated dynamically on resize) alongside refined typography spacing, `tabular-nums` alignment, and Midnight dark mode contrast polish.
